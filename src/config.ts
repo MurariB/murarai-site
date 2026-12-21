@@ -26,12 +26,12 @@ export const NEWSLETTER = {
   // Paste the form "action" URL from your newsletter provider
   // (Beehiiv, Kit/ConvertKit, Buttondown, Substack embed...).
   // While this is empty, the signup form shows "opening soon" instead of a broken form.
-  formAction: "",
+  formAction: "https://app.kit.com/forms/10366759/subscriptions",
   // Name of the email field your provider expects ("email" for most).
-  emailField: "email",
+  emailField: "email_address",
   // Who the subscriber is, sent with the form so your provider can tag them.
   // Set this to the custom field name your provider expects (see README).
-  audienceField: "audience",
+  audienceField: "fields[audience]",
   audienceValues: { student: "student", professional: "professional" },
 };
 
