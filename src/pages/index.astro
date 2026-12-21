@@ -1,0 +1,150 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Logo from "../components/Logo.astro";
+import VideoCard from "../components/VideoCard.astro";
+import NewsletterForm from "../components/NewsletterForm.astro";
+import { VIDEOS } from "../data/videos";
+import { STACK } from "../data/stack";
+import { LINKS } from "../config";
+
+const audienceLabel = { student: "students", professional: "working engineers", both: "students + pros" };
+const featured = VIDEOS[0];
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div>
+        <h1>AI only works when it's built on good foundations.</h1>
+        <p class="lead">
+          I teach both layers: the system design underneath, and the AI on top. Explained simply for students
+          preparing for placements, and with real .NET code for working engineers, from 14 years of building
+          production systems.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href={LINKS.youtube} rel="noopener">Subscribe on YouTube</a>
+          <a class="btn btn-ghost" href="/newsletter">Get the newsletter</a>
+        </div>
+        <p class="hero-note">One email a week at your level · 5-minute read · Unsubscribe any time</p>
+      </div>
+      <div class="hero-art">
+        <div class="grid-dots" aria-hidden="true"></div>
+        <div class="stack-art" role="img" aria-label="A stack of layers: foundations at the bottom, then system design, production and architecture, and AI engineering on top">
+          <div class="slab"><span class="mark-dark"><Logo size={30} /></span>AI engineering</div>
+          <div class="slab">Production and architecture</div>
+          <div class="slab">System design</div>
+          <div class="slab">Foundations</div>
+        </div>
+        <p class="stack-caption">AI on top. Solid engineering underneath.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">The AI engineering stack</p>
+          <h2>Learn it the way it's built: from the bottom up</h2>
+        </div>
+      </div>
+      <div class="stack-list">
+        {STACK.map((layer, i) => (
+          <div class={layer.ai ? "layer top" : "layer"}>
+            <span class="layer-num">{STACK.length - i}</span>
+            <div>
+              <h3>{layer.name} <span class={`pill ${layer.audience === "both" ? "" : layer.audience}`}>{audienceLabel[layer.audience]}</span></h3>
+              <p>{layer.desc}</p>
+            </div>
+            <a class="layer-link" href={layer.href}>{layer.cta} →</a>
+          </div>
+        ))}
+      </div>
+      <p class="stack-note">Students: start at layer 1. Working engineers: jump in wherever you are.</p>
+    </div>
+  </section>
+
+  <section class="section-tight"><div class="container"><div class="section-head"><div><p class="eyebrow">New to AI engineering?</p><h2>Start with the core concepts</h2></div><a class="section-link" href="/ai-engineering">All 16 concepts →</a></div>
+<div class="concept-grid"><a class="concept-mini" href="/ai-engineering#llm"><strong>Large language model</strong><span>A program trained to predict the next piece of text, very, very well.</span></a><a class="concept-mini" href="/ai-engineering#context-window"><strong>Context window</strong><span>How much text the model can see at once: its short-term memory.</span></a><a class="concept-mini" href="/ai-engineering#embeddings"><strong>Embeddings</strong><span>Turning meaning into a list of numbers, so similar ideas sit close together.</span></a><a class="concept-mini" href="/ai-engineering#rag"><strong>Retrieval-augmented generation</strong><span>Look up the right facts first, then ask the model to answer from them.</span></a><a class="concept-mini" href="/ai-engineering#agents"><strong>Agents</strong><span>A model that works in a loop: plan, use tools, check the result, repeat.</span></a><a class="concept-mini" href="/ai-engineering#mcp"><strong>Model Context Protocol</strong><span>A standard plug that connects AI tools to your systems and data.</span></a></div></div></section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="paths">
+        <div class="path">
+          <span class="path-label student">For students</span>
+          <h3>Crack system design for placements</h3>
+          <p>Short animated videos that make the big ideas click, plus a roadmap from foundations to interview designs.</p>
+          <p>Run a coding club or student society? <a href="/about#student-groups">Invite me for a session</a>.</p>
+          <a class="btn btn-ghost" href="/roadmaps#students">See the student roadmap</a>
+        </div>
+        <div class="path">
+          <span class="path-label pro">For working engineers</span>
+          <h3>Grow into architect and AI engineering roles</h3>
+          <p>AI engineering for .NET developers: weekly videos on architecture and AI in real systems, and an email with the C# code.</p>
+          <a class="btn btn-primary" href="/newsletter">Join the newsletter</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="featured">
+        <div class="video-thumb featured-video">
+          {featured.youtubeId ? (
+            <iframe src={`https://www.youtube-nocookie.com/embed/${featured.youtubeId}`} title={featured.title} loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          ) : (
+            <>
+              {featured.episode && <span class="pill ep">{featured.episode}</span>}
+              <span class="soon">Premieres 1 January</span>
+              <span class="thumb-title" aria-hidden="true">{featured.title}</span>
+            </>
+          )}
+        </div>
+        <div class="featured-text">
+          <p class="eyebrow">Latest episode</p>
+          <h2>{featured.title}</h2>
+          <p>{featured.summary}</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href={featured.youtubeId ? `https://www.youtube.com/watch?v=${featured.youtubeId}` : LINKS.youtube} rel="noopener">Watch on YouTube</a>
+            <a class="btn btn-ghost" href="/series">Browse all series</a>
+          </div>
+        </div>
+      </div>
+      <div class="section-head" style="margin-top: 48px">
+        <div><h2 style="font-size: 26px">More videos</h2></div>
+        <a href="/series">All series →</a>
+      </div>
+      <div class="grid-3">
+        {VIDEOS.slice(1, 4).map((v) => <VideoCard video={v} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="author">
+        <img class="author-photo" src="/murari.jpg" alt="Murari" width="140" height="140" />
+        <div>
+          <p class="eyebrow">Who's teaching</p>
+          <h2>Hi, I'm Murari</h2>
+          <p>14+ years building .NET systems · STEM Ambassador in the UK · New video every week</p>
+          <a class="layer-link" href="/about">More about me →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="newsletter">
+        <div>
+          <p class="eyebrow">Weekly newsletter</p>
+          <h2>One lesson a week, at your level</h2>
+          <p>Core concepts and interview tips for students. AI engineering for .NET developers, with C# source code, for working engineers.</p>
+        </div>
+        <div><NewsletterForm id="home" /></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

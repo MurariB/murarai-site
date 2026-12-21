@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { STUDENT_ROADMAP, PRO_ROADMAP } from "../data/roadmaps";
+---
+<BaseLayout title="Roadmaps" description="Free roadmaps to become an AI engineer: for students preparing for placements, and for .NET developers moving to architect and AI engineering roles.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Roadmaps</p>
+      <h1>Your path to becoming an AI engineer</h1>
+      <p class="lead">Two free roadmaps: fundamentals first, then AI, then building with AI tools and agents. Use AI to learn faster, but make sure you can explain everything without it.</p>
+    </div>
+  </section>
+  <section class="section-tight" id="students">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="path-label student">For students</span><h2>From student to AI engineer</h2></div>
+      </div>
+      <div class="roadmap">
+        {STUDENT_ROADMAP.map((s) => (
+          <div class="stage"><h3>{s.title}</h3><p>{s.why}</p><ul>{s.topics.map((t) => <li>{t}</li>)}</ul></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section-tight" id="professionals">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="path-label pro">For working engineers</span><h2>From .NET developer to architect and AI engineer</h2></div>
+      </div>
+      <div class="roadmap">
+        {PRO_ROADMAP.map((s) => (
+          <div class="stage"><h3>{s.title}</h3><p>{s.why}</p><ul>{s.topics.map((t) => <li>{t}</li>)}</ul></div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

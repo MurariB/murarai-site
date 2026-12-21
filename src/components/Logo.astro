@@ -1,0 +1,13 @@
+---
+// MurarAI mark: code brackets holding a small neural network
+interface Props { size?: number }
+const { size = 34 } = Astro.props;
+---
+<svg class="mark" width={size} height={size} viewBox="0 0 200 200" aria-hidden="true">
+  <polyline points="58,48 18,100 58,152" fill="none" stroke="#3b82f6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  <polyline points="142,48 182,100 142,152" fill="none" stroke="#3b82f6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M100 68 L74 124 L126 124 Z" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linejoin="round" />
+  <circle cx="100" cy="68" r="17" fill="#f59e0b" />
+  <circle cx="74" cy="124" r="17" fill="#f59e0b" />
+  <circle cx="126" cy="124" r="17" fill="#f59e0b" />
+</svg>

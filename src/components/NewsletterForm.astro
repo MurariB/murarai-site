@@ -1,0 +1,34 @@
+---
+import { NEWSLETTER } from "../config";
+interface Props {
+  id?: string;
+  /** Pre-select an audience on pages aimed at one group. */
+  audience?: "student" | "professional";
+}
+const { id = "nl", audience } = Astro.props;
+const ready = NEWSLETTER.formAction.trim().length > 0;
+const v = NEWSLETTER.audienceValues;
+---
+{ready ? (
+  <form class="signup" action={NEWSLETTER.formAction} method="post" target="_blank">
+    <fieldset class="audience">
+      <legend>I am a</legend>
+      <label class="choice">
+        <input type="radio" name={NEWSLETTER.audienceField} value={v.student} required checked={audience === "student"} />
+        <span><strong>Student</strong> Basics and placement prep</span>
+      </label>
+      <label class="choice">
+        <input type="radio" name={NEWSLETTER.audienceField} value={v.professional} checked={audience === "professional"} />
+        <span><strong>Working professional</strong> AI engineering for .NET developers</span>
+      </label>
+    </fieldset>
+    <label for={`${id}-email`}>Your email</label>
+    <input id={`${id}-email`} name={NEWSLETTER.emailField} type="email" required autocomplete="email" placeholder="you@example.com" />
+    <button class="btn btn-primary" type="submit">Subscribe</button>
+  </form>
+) : (
+  <div class="signup">
+    <p class="signup-note">The newsletter opens soon. Follow on YouTube in the meantime.</p>
+  </div>
+)}
+<p class="signup-note">One email a week, written for your level. No spam, unsubscribe any time.</p>

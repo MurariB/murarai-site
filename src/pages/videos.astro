@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import VideoCard from "../components/VideoCard.astro";
+import { VIDEOS } from "../data/videos";
+import { LINKS } from "../config";
+const series = [...new Set(VIDEOS.map((v) => v.series))];
+---
+<BaseLayout title="Videos" description="Animated system design and AI engineering explainers.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Videos</p>
+      <h1>Animated explainers</h1>
+      <p class="lead">Every video follows a real problem from start to fix. New episodes on <a href={LINKS.youtube} rel="noopener">YouTube</a>.</p>
+    </div>
+  </section>
+  {series.map((s) => (
+    <section class="section-tight">
+      <div class="container">
+        <div class="section-head"><h2>{s}</h2></div>
+        <div class="grid-3">
+          {VIDEOS.filter((v) => v.series === s).map((v) => <VideoCard video={v} />)}
+        </div>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

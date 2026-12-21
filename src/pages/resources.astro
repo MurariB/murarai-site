@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import NewsletterForm from "../components/NewsletterForm.astro";
+import { RESOURCES } from "../data/resources";
+import { audienceLabel } from "../data/series";
+---
+<BaseLayout title="Free resources" description="Free roadmaps, checklists and cheat sheets for system design and AI engineering.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Free resources</p>
+      <h1>Roadmaps, checklists and cheat sheets</h1>
+      <p class="lead">Free to download, print and share. No sign-up needed.</p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container grid-2">
+      {RESOURCES.map((r) => (
+        <article class="card">
+          <div class="card-body">
+            <div class="meta">
+              <span class={`pill ${r.audience === "both" ? "" : r.audience}`}>{audienceLabel[r.audience]}</span>
+              <span>{r.kind}</span><span>·</span><span>PDF, {r.pages} {r.pages === 1 ? "page" : "pages"}</span>
+            </div>
+            <h3>{r.title}</h3>
+            <p>{r.note}</p>
+            <a class="btn btn-primary btn-sm" style="align-self: flex-start; margin-top: auto" href={r.file} download>Download PDF</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container">
+      <div class="newsletter">
+        <div><p class="eyebrow">New every week</p><h2>Get new resources by email</h2><p>A new cheat sheet or checklist with every episode, sent at your level.</p></div>
+        <div><NewsletterForm id="resources" /></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

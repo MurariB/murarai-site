@@ -1,0 +1,31 @@
+---
+import type { Video } from "../data/videos";
+interface Props { video: Video }
+const { video } = Astro.props;
+const label = video.audience === "both" ? "students + pros" : video.audience;
+---
+<article class="card">
+  <div class="video-thumb">
+    {video.youtubeId ? (
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
+        title={video.title}
+        loading="lazy"
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    ) : (
+      <>
+        {video.episode && <span class="pill ep">{video.episode}</span>}
+        <span class="soon">Coming soon</span>
+        <span class="thumb-title" aria-hidden="true">{video.title}</span>
+      </>
+    )}
+  </div>
+  <div class="card-body">
+    <div class="meta"><span>{video.series}</span><span>·</span><span>{video.duration}</span></div>
+    <h3>{video.youtubeId ? <a href={`https://www.youtube.com/watch?v=${video.youtubeId}`} rel="noopener">{video.title}</a> : video.title}</h3>
+    <p>{video.summary}</p>
+    <div class="meta"><span class="pill">{label}</span></div>
+  </div>
+</article>

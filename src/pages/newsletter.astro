@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import NewsletterForm from "../components/NewsletterForm.astro";
+---
+<BaseLayout title="Newsletter" description="A free weekly newsletter on system design, .NET and AI engineering.">
+  <section class="page-head">
+    <div class="container">
+      <p class="eyebrow">Weekly newsletter</p>
+      <h1>One production lesson, every week</h1>
+      <p class="lead">Core concepts for students, and AI engineering for .NET developers. You choose which emails you get.</p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="container grid-2">
+      <div class="prose">
+        <h2 style="margin-top:0">What you get</h2>
+        <ul>
+          <li><strong>Students:</strong> one core concept a week, explained simply, with interview tips</li>
+          <li><strong>Working professionals:</strong> AI engineering for .NET developers: each week's video, the key ideas and runnable C# code</li>
+          <li>Pick your level when you sign up. You only get the emails meant for you.</li>
+        </ul>
+      </div>
+      <div class="newsletter" style="grid-template-columns: minmax(0,1fr)"><NewsletterForm id="page" /></div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import { LINKS, SITE } from "../config";
+const year = new Date().getFullYear();
+const groups = [
+  { title: "Learn", links: [["AI concepts", "/ai-engineering"], ["Series", "/series"], ["Roadmaps", "/roadmaps"], ["Free resources", "/resources"]] },
+  { title: "Watch", links: [["YouTube", LINKS.youtube], ["Instagram", LINKS.instagram], ["All videos", "/videos"]] },
+  { title: "Connect", links: [["Newsletter", "/newsletter"], ["LinkedIn", LINKS.linkedin], ["GitHub", LINKS.github]] },
+  { title: "About", links: [["About Murari", "/about"], ["Student groups", "/about#student-groups"]] },
+];
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    {groups.map((g) => (
+      <div>
+        <h2 class="footer-title">{g.title}</h2>
+        <ul class="footer-list">
+          {g.links.map(([label, href]) => (
+            <li><a href={href} rel={href.startsWith("http") ? "noopener" : undefined}>{label}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div class="container footer-bottom">
+    <p>© {year} {SITE.name} · murarai.dev · <a href={LINKS.youtube} rel="noopener">youtube.com/@aiengineeringwithmurari</a></p>
+  </div>
+</footer>
