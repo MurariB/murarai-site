@@ -504,3 +504,25 @@ img.author-photo { width: 140px; }
 /* Secondary call to action: solid blue, pairs with the amber primary */
 .btn-blue { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; box-shadow: 0 4px 14px rgba(37,99,235,.35); }
 .btn-blue:hover { background: linear-gradient(135deg, #1d4ed8, #4338ca); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,.45); }
+
+/* Newsletter page: compact so the whole form (incl. Subscribe) fits on first screen */
+.page-head.compact { padding: 32px 0 22px; }
+.page-head.compact h1 { margin: 6px 0 10px; font-size: clamp(30px, 4vw, 40px); }
+.nl-section { padding-top: 28px; }
+.nl-compact { padding: 14px; align-self: start; }
+.nl-compact .nl-card { padding: 18px 20px; }
+.nl-compact .nl-card .signup { gap: 10px; }
+.nl-compact .nl-card .choice { padding: 10px 12px; min-height: 0; }
+.nl-compact .nl-card .audience legend { margin-bottom: 6px; }
+.nl-compact .nl-card .signup .btn { min-height: 48px; }
+.nl-compact .nl-card .signup-note { margin-top: 4px; font-size: 13px; }
+
+/* Newsletter page on phones/tablets: form first, explanation below */
+@media (max-width: 900px) {
+  .nl-grid > .nl-compact { order: -1; }
+  .nl-section { padding-top: 20px; }
+  .nl-compact { padding: 10px; }
+  .nl-compact .nl-card { padding: 16px; }
+  .page-head.compact { padding: 22px 0 16px; }
+  .page-head.compact .lead { font-size: 17px; }
+}
