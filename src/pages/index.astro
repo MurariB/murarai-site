@@ -22,7 +22,7 @@ const featured = VIDEOS[0];
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href={LINKS.youtube} rel="noopener">Subscribe on YouTube</a>
-          <a class="btn btn-ghost" href="/newsletter">Get the newsletter</a>
+          <a class="btn btn-blue" href="/newsletter">Get the newsletter</a>
         </div>
         <p class="hero-note">One email a week at your level · 5-minute read · Unsubscribe any time</p>
       </div>
@@ -138,12 +138,17 @@ const featured = VIDEOS[0];
   <section class="section">
     <div class="container">
       <div class="newsletter">
-        <div>
+        <div class="nl-copy">
           <p class="eyebrow">Weekly newsletter</p>
           <h2>One lesson a week, at your level</h2>
           <p>Core concepts and interview tips for students. AI engineering for .NET developers, with C# source code, for working engineers.</p>
+          <ul class="nl-points">
+            <li><span><b>Students:</b> core concepts, placement and interview prep</span></li>
+            <li><span><b>Professionals:</b> AI engineering for .NET, with C# source code</span></li>
+            <li><span>One email a week, a 5-minute read, unsubscribe any time</span></li>
+          </ul>
         </div>
-        <div><NewsletterForm id="home" /></div>
+        <div class="nl-card"><NewsletterForm id="home" /></div>
       </div>
     </div>
   </section>
