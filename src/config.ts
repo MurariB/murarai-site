@@ -3,7 +3,7 @@ export const SITE = {
   name: "AI Engineering with Murari",
   shortName: "AI Engineering with Murari",
   tagline: "System design and AI engineering, explained",
-  url: "https://murarai.dev",
+  url: "https://aiwithmurari.com",
   description:
     "Free system design and AI engineering explainers for students, and a weekly newsletter on AI engineering for .NET developers.",
   author: "Murari",
