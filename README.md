@@ -33,13 +33,13 @@ The first video in `videos.ts` is the "Latest episode" on the home page, so add 
 
 Create a free account with a newsletter provider (Beehiiv, Kit/ConvertKit, Buttondown or similar). Find its **embed form** and copy the form's `action` URL into `NEWSLETTER.formAction` in `src/config.ts`. If the provider expects a field name other than `email`, change `NEWSLETTER.emailField` too. Until a URL is set, the signup boxes show "opening soon" instead of a broken form.
 
-## Deploy to Cloudflare Pages on murarai.dev
+## Deploy to Cloudflare Pages on aiwithmurari.com
 
 1. Push this folder to a new GitHub repository.
 2. In the Cloudflare dashboard, go to **Workers & Pages › Create › Pages › Connect to Git** and pick the repository.
 3. Build settings: framework preset **Astro**, build command `npm run build`, output directory `dist`.
 4. Deploy. You get a `*.pages.dev` address to check the site.
-5. In the project, open **Custom domains › Set up a custom domain** and enter `murarai.dev`. Because you bought the domain on Cloudflare, the DNS record is added for you, and HTTPS (which .dev requires) is set up automatically.
+5. In the project, open **Custom domains › Set up a custom domain** and enter `aiwithmurari.com`. Because you bought the domain on Cloudflare, the DNS record is added for you, and HTTPS is set up automatically.
 
 Every push to the main branch then redeploys the site.
 
