@@ -1,4 +1,4 @@
-// The MurarAI stack: what you learn, layer by layer (top to bottom).
+// The AI Engineering with Murari stack: what you learn, layer by layer (top to bottom).
 export type Layer = {
   name: string;
   desc: string;

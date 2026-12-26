@@ -1,6 +1,6 @@
-# MurarAI website
+# AI Engineering with Murari website
 
-The site for **MurarAI · AI Engineering with Murari**, built with [Astro](https://astro.build). The whole site builds to static HTML, so it hosts free on Cloudflare Pages.
+The site for **AI Engineering with Murari** ([aiwithmurari.com](https://aiwithmurari.com)), built with [Astro](https://astro.build). The whole site builds to static HTML, so it hosts free on Cloudflare Pages.
 
 ## Run it locally
 
