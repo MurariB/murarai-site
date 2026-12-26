@@ -2,7 +2,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://murarai.dev",
+  site: "https://aiwithmurari.com",
   markdown: {
     shikiConfig: { theme: "github-dark-dimmed" },
   },
