@@ -14,7 +14,7 @@ export const LINKS = {
   youtube: "https://www.youtube.com/@aiengineeringwithmurari",
   instagram: "https://www.instagram.com/aiengineeringwithmurari",
   linkedin: "https://www.linkedin.com/in/murari-bhadragiri-32175732/",
-  github: "https://github.com/[YOUR_USERNAME]",
+  github: "https://github.com/MurariB",
 };
 
 export const CONTACT = {
